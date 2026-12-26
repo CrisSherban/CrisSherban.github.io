@@ -932,18 +932,22 @@ a:hover {
 }
 
 .life-media {
-  margin-top: 0.35rem;
+  margin-top: 0.55rem;
   max-width: 680px;
 }
 
+.life-media__img,
 .life-media__video {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: #111110;
+}
+
+.life-media__video {
+  aspect-ratio: 4 / 3;
   cursor: pointer;
 }
 
