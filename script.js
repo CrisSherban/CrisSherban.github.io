@@ -236,12 +236,12 @@
     const fontSize = 12;
     const colWidth = 11;
     const rowHeight = 14;
-    const stepMs = 50; // ~20 fps, brisk fluid waterfall cadence
+    const stepMs = 42; // ~24 fps, brisk fluid waterfall cadence
 
     const prefersReducedMotion =
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Gently slow cadence under reduced motion instead of freezing completely
-    const effectiveStepMs = prefersReducedMotion ? 115 : stepMs;
+    const effectiveStepMs = prefersReducedMotion ? 95 : stepMs;
 
     let width = 0;
     let height = 0;
@@ -283,7 +283,7 @@
         : -(Math.random() * Math.max(4, rows * 0.8));
       return {
         y: y,
-        speed: 0.55 + Math.random() * 0.6,
+        speed: 0.65 + Math.random() * 0.65,
         length: length,
         accented: Math.random() < 0.34,
         cells: new Map(),
