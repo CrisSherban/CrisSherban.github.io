@@ -229,6 +229,7 @@
   });
 
   // Minimal theme-aware cmatrix waterfall below portrait (side-by-side on mobile)
+  // Easter egg: clicking accelerates it; 5th click bursts across the entire page.
   const matrixCanvas = document.getElementById('cmatrix-canvas');
   if (matrixCanvas && matrixCanvas.getContext) {
     const ctx = matrixCanvas.getContext('2d');
@@ -236,13 +237,20 @@
     const fontSize = 12;
     const colWidth = 11;
     const rowHeight = 14;
-    const stepMs = 42; // ~24 fps, brisk fluid waterfall cadence
+    const baseStepMs = 42; // ~24 fps default
 
     const prefersReducedMotion =
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // Gently slow cadence under reduced motion instead of freezing completely
-    const effectiveStepMs = prefersReducedMotion ? 95 : stepMs;
 
+    const speedStages = [
+      { mult: 1.0, stepMs: baseStepMs, accentChance: 0.34, mutateChance: 0.05 },
+      { mult: 1.45, stepMs: 34, accentChance: 0.46, mutateChance: 0.08 },
+      { mult: 2.05, stepMs: 26, accentChance: 0.6, mutateChance: 0.12 },
+      { mult: 2.9, stepMs: 20, accentChance: 0.76, mutateChance: 0.16 },
+      { mult: 3.9, stepMs: 16, accentChance: 0.9, mutateChance: 0.22 },
+    ];
+
+    let clickStage = 0;
     let width = 0;
     let height = 0;
     let cols = 0;
@@ -253,8 +261,33 @@
     let isVisible = true;
     let palette = null;
 
+    // Full-page takeover state
+    let takeoverCanvas = null;
+    let takeoverCtx = null;
+    let takeoverExitBtn = null;
+    let takeoverRaf = null;
+    let takeoverLastTick = 0;
+    let takeoverWidth = 0;
+    let takeoverHeight = 0;
+    let takeoverCols = 0;
+    let takeoverRows = 0;
+    let takeoverDrops = [];
+    let burstParticles = [];
+    let takeoverResizeHandler = null;
+    let takeoverKeyHandler = null;
+
     function randomGlyph() {
       return glyphs.charAt(Math.floor(Math.random() * glyphs.length));
+    }
+
+    function currentStageConfig() {
+      const cfg = speedStages[Math.min(clickStage, speedStages.length - 1)];
+      return {
+        mult: cfg.mult,
+        stepMs: prefersReducedMotion ? Math.max(cfg.stepMs * 2, 48) : cfg.stepMs,
+        accentChance: cfg.accentChance,
+        mutateChance: cfg.mutateChance,
+      };
     }
 
     function readPalette() {
@@ -276,16 +309,16 @@
           };
     }
 
-    function makeDrop(initialSpread) {
+    function makeDrop(initialSpread, totalRows, stageCfg) {
       const length = 4 + Math.floor(Math.random() * 5);
       const y = initialSpread
-        ? Math.random() * (rows + length) - length * 0.5
-        : -(Math.random() * Math.max(4, rows * 0.8));
+        ? Math.random() * (totalRows + length) - length * 0.5
+        : -(Math.random() * Math.max(4, totalRows * 0.8));
       return {
         y: y,
-        speed: 0.65 + Math.random() * 0.65,
+        baseSpeed: 0.65 + Math.random() * 0.65,
         length: length,
-        accented: Math.random() < 0.34,
+        accented: Math.random() < stageCfg.accentChance,
         cells: new Map(),
       };
     }
@@ -306,11 +339,12 @@
       height = nextH;
       const nextCols = Math.max(4, Math.floor(width / colWidth));
       rows = Math.max(4, Math.ceil(height / rowHeight));
+      const cfg = currentStageConfig();
 
       if (nextCols !== cols || drops.length === 0) {
         cols = nextCols;
         drops = Array.from({ length: cols }, function () {
-          return makeDrop(true);
+          return makeDrop(true, rows, cfg);
         });
       }
 
@@ -321,6 +355,7 @@
 
     function draw() {
       if (!palette || width <= 0 || height <= 0) return;
+      const cfg = currentStageConfig();
       ctx.clearRect(0, 0, width, height);
       ctx.font = '400 ' + fontSize + 'px "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
       ctx.textAlign = 'center';
@@ -337,7 +372,7 @@
           const r = headRow - k;
           if (r < -1 || r > rows) continue;
 
-          if (!drop.cells.has(r) || (k > 0 && Math.random() < 0.05)) {
+          if (!drop.cells.has(r) || (k > 0 && Math.random() < cfg.mutateChance)) {
             drop.cells.set(r, randomGlyph());
           }
           const ch = drop.cells.get(r);
@@ -357,9 +392,10 @@
     }
 
     function step() {
+      const cfg = currentStageConfig();
       for (let c = 0; c < cols; c++) {
         const drop = drops[c];
-        drop.y += drop.speed;
+        drop.y += drop.baseSpeed * cfg.mult;
         const tailRow = Math.floor(drop.y) - drop.length;
         if (drop.cells.size > drop.length + 4) {
           drop.cells.forEach(function (_, key) {
@@ -367,7 +403,7 @@
           });
         }
         if (tailRow > rows + 1) {
-          drops[c] = makeDrop(false);
+          drops[c] = makeDrop(false, rows, cfg);
         }
       }
     }
@@ -377,7 +413,8 @@
         rafId = null;
         return;
       }
-      if (lastTick === 0 || ts - lastTick >= effectiveStepMs) {
+      const cfg = currentStageConfig();
+      if (lastTick === 0 || ts - lastTick >= cfg.stepMs) {
         lastTick = ts;
         step();
         draw();
@@ -398,9 +435,243 @@
       }
     }
 
+    // --- Full-page explosion & takeover ---
+    function resizeTakeover() {
+      if (!takeoverCanvas || !takeoverCtx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const nextW = window.innerWidth;
+      const nextH = window.innerHeight;
+      takeoverCanvas.width = Math.round(nextW * dpr);
+      takeoverCanvas.height = Math.round(nextH * dpr);
+      takeoverCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      takeoverWidth = nextW;
+      takeoverHeight = nextH;
+      const fsColW = 16;
+      const fsRowH = 18;
+      takeoverCols = Math.max(12, Math.floor(nextW / fsColW));
+      takeoverRows = Math.max(12, Math.ceil(nextH / fsRowH));
+
+      takeoverDrops = Array.from({ length: takeoverCols }, function () {
+        const length = 7 + Math.floor(Math.random() * 10);
+        return {
+          y: -(Math.random() * takeoverRows * 1.15),
+          speed: 0.75 + Math.random() * 1.15,
+          length: length,
+          accented: Math.random() < 0.42,
+          cells: new Map(),
+        };
+      });
+    }
+
+    function drawTakeover() {
+      if (!takeoverCtx || !palette) return;
+      const fsColW = 16;
+      const fsRowH = 18;
+
+      takeoverCtx.clearRect(0, 0, takeoverWidth, takeoverHeight);
+      takeoverCtx.font = '500 13px "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
+      takeoverCtx.textAlign = 'center';
+      takeoverCtx.textBaseline = 'top';
+
+      // Draw full-screen matrix rain
+      const xOffset = (takeoverWidth - takeoverCols * fsColW) * 0.5 + fsColW * 0.5;
+      for (let c = 0; c < takeoverCols; c++) {
+        const drop = takeoverDrops[c];
+        const headRow = Math.floor(drop.y);
+        const x = xOffset + c * fsColW;
+
+        for (let k = 0; k < drop.length; k++) {
+          const r = headRow - k;
+          if (r < -1 || r > takeoverRows) continue;
+
+          if (!drop.cells.has(r) || (k > 0 && Math.random() < 0.08)) {
+            drop.cells.set(r, randomGlyph());
+          }
+          const ch = drop.cells.get(r);
+          const yPx = r * fsRowH;
+
+          if (k === 0) {
+            const rgb = drop.accented ? palette.accent : palette.ink;
+            takeoverCtx.fillStyle = 'rgba(' + rgb + ', 0.78)';
+          } else {
+            const t = 1 - k / drop.length;
+            const alpha = (0.04 + 0.34 * t * t).toFixed(3);
+            takeoverCtx.fillStyle = 'rgba(' + palette.muted + ', ' + alpha + ')';
+          }
+          takeoverCtx.fillText(ch, x, yPx);
+        }
+      }
+
+      // Draw radial explosion particles from the waterfall origin
+      if (burstParticles.length > 0) {
+        takeoverCtx.font = '600 15px "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
+        for (let i = 0; i < burstParticles.length; i++) {
+          const p = burstParticles[i];
+          const rgb = p.accented ? palette.accent : palette.ink;
+          takeoverCtx.fillStyle = 'rgba(' + rgb + ', ' + Math.max(0, p.life).toFixed(3) + ')';
+          takeoverCtx.fillText(p.ch, p.x, p.y);
+        }
+      }
+    }
+
+    function stepTakeover() {
+      for (let c = 0; c < takeoverCols; c++) {
+        const drop = takeoverDrops[c];
+        drop.y += drop.speed;
+        const tailRow = Math.floor(drop.y) - drop.length;
+        if (drop.cells.size > drop.length + 5) {
+          drop.cells.forEach(function (_, key) {
+            if (key < tailRow) drop.cells.delete(key);
+          });
+        }
+        if (tailRow > takeoverRows + 2) {
+          drop.y = -(Math.random() * 10);
+          drop.speed = 0.75 + Math.random() * 1.15;
+          drop.accented = Math.random() < 0.42;
+          drop.cells.clear();
+        }
+      }
+
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        const p = burstParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.45;
+        p.vx *= 0.985;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          burstParticles.splice(i, 1);
+        }
+      }
+    }
+
+    function takeoverLoop(ts) {
+      if (!takeoverCanvas || document.hidden) {
+        takeoverRaf = null;
+        return;
+      }
+      const fsStep = prefersReducedMotion ? 56 : 28;
+      if (takeoverLastTick === 0 || ts - takeoverLastTick >= fsStep) {
+        takeoverLastTick = ts;
+        stepTakeover();
+        drawTakeover();
+      }
+      takeoverRaf = window.requestAnimationFrame(takeoverLoop);
+    }
+
+    function stopTakeover() {
+      if (takeoverRaf !== null) {
+        window.cancelAnimationFrame(takeoverRaf);
+        takeoverRaf = null;
+      }
+      if (takeoverCanvas && takeoverCanvas.parentNode) {
+        takeoverCanvas.parentNode.removeChild(takeoverCanvas);
+      }
+      if (takeoverExitBtn && takeoverExitBtn.parentNode) {
+        takeoverExitBtn.parentNode.removeChild(takeoverExitBtn);
+      }
+      if (takeoverResizeHandler) {
+        window.removeEventListener('resize', takeoverResizeHandler);
+        takeoverResizeHandler = null;
+      }
+      if (takeoverKeyHandler) {
+        document.removeEventListener('keydown', takeoverKeyHandler);
+        takeoverKeyHandler = null;
+      }
+      takeoverCanvas = null;
+      takeoverCtx = null;
+      takeoverExitBtn = null;
+      burstParticles = [];
+      clickStage = 0;
+
+      // Reset small waterfall gently back to calm default cadence
+      const cfg = currentStageConfig();
+      drops = Array.from({ length: cols }, function () {
+        return makeDrop(true, rows, cfg);
+      });
+      draw();
+      start();
+    }
+
+    function launchTakeover(originRect) {
+      if (takeoverCanvas) return;
+
+      takeoverCanvas = document.createElement('canvas');
+      takeoverCanvas.className = 'matrix-takeover';
+      takeoverCanvas.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(takeoverCanvas);
+      takeoverCtx = takeoverCanvas.getContext('2d');
+
+      takeoverExitBtn = document.createElement('button');
+      takeoverExitBtn.type = 'button';
+      takeoverExitBtn.className = 'matrix-exit';
+      takeoverExitBtn.textContent = 'Reset matrix (Esc)';
+      takeoverExitBtn.addEventListener('click', stopTakeover);
+      document.body.appendChild(takeoverExitBtn);
+
+      resizeTakeover();
+
+      // Seed radial explosion burst from the waterfall's screen center
+      const cx = originRect.left + originRect.width * 0.5;
+      const cy = originRect.top + originRect.height * 0.5;
+      burstParticles = Array.from({ length: 96 }, function () {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 4 + Math.random() * 19;
+        return {
+          x: cx + (Math.random() - 0.5) * originRect.width * 0.5,
+          y: cy + (Math.random() - 0.5) * originRect.height * 0.5,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 3,
+          ch: randomGlyph(),
+          accented: Math.random() < 0.65,
+          life: 1.0,
+          decay: 0.022 + Math.random() * 0.024,
+        };
+      });
+
+      takeoverResizeHandler = resizeTakeover;
+      window.addEventListener('resize', takeoverResizeHandler);
+
+      takeoverKeyHandler = function (e) {
+        if (e.key === 'Escape') {
+          stopTakeover();
+        }
+      };
+      document.addEventListener('keydown', takeoverKeyHandler);
+
+      takeoverLastTick = 0;
+      takeoverRaf = window.requestAnimationFrame(takeoverLoop);
+    }
+
+    matrixCanvas.addEventListener('click', function () {
+      if (takeoverCanvas) {
+        stopTakeover();
+        return;
+      }
+      clickStage += 1;
+      if (clickStage >= 5) {
+        launchTakeover(matrixCanvas.getBoundingClientRect());
+        return;
+      }
+      // Immediately boost existing drops' crimson energy and step once for instant tactile feedback
+      const cfg = currentStageConfig();
+      for (let c = 0; c < drops.length; c++) {
+        if (Math.random() < cfg.accentChance) {
+          drops[c].accented = true;
+        }
+      }
+      step();
+      draw();
+      start();
+    });
+
     redrawMatrix = function () {
       palette = readPalette();
       draw();
+      if (takeoverCanvas) {
+        drawTakeover();
+      }
     };
 
     if ('ResizeObserver' in window) {
@@ -421,8 +692,19 @@
     }
 
     document.addEventListener('visibilitychange', function () {
-      if (document.hidden) stop();
-      else start();
+      if (document.hidden) {
+        stop();
+        if (takeoverRaf !== null) {
+          window.cancelAnimationFrame(takeoverRaf);
+          takeoverRaf = null;
+        }
+      } else {
+        start();
+        if (takeoverCanvas && takeoverRaf === null) {
+          takeoverLastTick = 0;
+          takeoverRaf = window.requestAnimationFrame(takeoverLoop);
+        }
+      }
     });
 
     resize();

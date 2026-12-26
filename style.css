@@ -292,6 +292,41 @@ a:hover {
   display: block;
   width: 100%;
   height: 100%;
+  cursor: pointer;
+}
+
+/* Easter-egg full-page matrix overlay (created only after 5 clicks) */
+.matrix-takeover {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.matrix-exit {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 95;
+  padding: 0.42rem 0.78rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink-secondary);
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.matrix-exit:hover {
+  color: var(--ink);
+  border-color: var(--spine-dot);
+  background: var(--surface);
 }
 
 .intro__avatar {
