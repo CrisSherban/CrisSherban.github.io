@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://crissherban.github.io/sitemap.xml

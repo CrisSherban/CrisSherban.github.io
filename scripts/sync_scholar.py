@@ -9,6 +9,7 @@ Uses only the Python 3 standard library so GitHub Actions needs no dependencies.
 from __future__ import annotations
 
 import argparse
+from datetime import date
 import html
 import json
 import re
@@ -22,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "publications.json"
 INDEX_PATH = ROOT / "index.html"
+SITEMAP_PATH = ROOT / "sitemap.xml"
 
 START_MARKER = "<!-- PUBLICATIONS:START -->"
 END_MARKER = "<!-- PUBLICATIONS:END -->"
@@ -633,6 +635,23 @@ def update_index_html(publications: list[dict]) -> bool:
     return False
 
 
+def update_sitemap_lastmod() -> bool:
+    if not SITEMAP_PATH.exists():
+        return False
+    current = SITEMAP_PATH.read_text(encoding="utf-8")
+    today = date.today().isoformat()
+    updated = re.sub(
+        r"<lastmod>[^<]+</lastmod>",
+        f"<lastmod>{today}</lastmod>",
+        current,
+        count=1,
+    )
+    if updated != current:
+        SITEMAP_PATH.write_text(updated, encoding="utf-8")
+        return True
+    return False
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Sync Google Scholar publications.")
     parser.add_argument("--user", default="nbf3W1UAAAAJ", help="Google Scholar user ID")
@@ -681,6 +700,8 @@ def main() -> int:
         encoding="utf-8",
     )
     html_changed = update_index_html(merged)
+    if html_changed:
+        update_sitemap_lastmod()
     print(
         f"[info] Synced {len(incoming)} remote entries: added {added_count}, "
         f"updated {updated_count}; total {len(merged)} "

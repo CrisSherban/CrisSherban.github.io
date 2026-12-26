@@ -26,12 +26,12 @@ jobs:
 
       - name: Commit and push if publications changed
         run: |
-          if git diff --quiet data/publications.json index.html; then
+          if git diff --quiet data/publications.json index.html sitemap.xml; then
             echo "No new publications found."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/publications.json index.html
+          git add data/publications.json index.html sitemap.xml
           git commit -m "chore: sync publications from Google Scholar"
           git push
