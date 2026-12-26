@@ -176,6 +176,46 @@
     }
   }
 
+  // Expandable Life items (with lazy play/pause for embedded video)
+  document.querySelectorAll('[data-life-toggle]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      const targetId = button.getAttribute('data-life-toggle');
+      const panel = targetId ? document.getElementById(targetId) : null;
+      if (!panel) return;
+
+      const isOpen = button.getAttribute('aria-expanded') === 'true';
+      const nextOpen = !isOpen;
+      panel.hidden = !nextOpen;
+      button.setAttribute('aria-expanded', String(nextOpen));
+
+      const video = panel.querySelector('video');
+      if (video) {
+        if (nextOpen) {
+          const playPromise = video.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(function () {});
+          }
+        } else {
+          video.pause();
+        }
+      }
+    });
+  });
+
+  // Allow clicking the 3D CT video to pause/resume for closer inspection
+  document.querySelectorAll('.life-media__video').forEach(function (video) {
+    video.addEventListener('click', function () {
+      if (video.paused) {
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(function () {});
+        }
+      } else {
+        video.pause();
+      }
+    });
+  });
+
   // Inline BibTeX drawers
   document.querySelectorAll('[data-bib-toggle]').forEach(function (button) {
     button.addEventListener('click', function () {
