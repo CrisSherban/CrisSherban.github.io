@@ -292,7 +292,7 @@ a:hover {
   display: block;
   width: 100%;
   height: 100%;
-  cursor: pointer;
+  cursor: default;
 }
 
 /* Easter-egg full-page matrix overlay (created only after 5 clicks) */
