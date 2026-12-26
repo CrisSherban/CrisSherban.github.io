@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Serban Cristian (Cris) Tudosie - ML Researcher</title>
+  <meta name="description" content="Serban Cristian (Cris) Tudosie - Computer Science PhD student at University College London and ML Research Engineer working on deep learning, bilevel optimisation, computational imaging, and model interpretability.">
+  <meta name="author" content="Serban Cristian Tudosie">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Serban Cristian (Cris) Tudosie - ML Researcher">
+  <meta property="og:description" content="Computer Science PhD student at UCL and ML Research Engineer working on deep learning, bilevel optimisation, computational imaging, and scientific software.">
+  <meta property="og:url" content="https://crissherban.github.io/">
+  <meta property="og:image" content="https://crissherban.github.io/assets/avatar.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = (stored === 'light' || stored === 'dark') ? stored : (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page">
+    <header class="topbar" aria-label="Site navigation">
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#publications">Publications</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#awards">Awards</a>
+      </nav>
+
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch color theme" aria-pressed="false">
+        <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        </span>
+        <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </span>
+        <span class="theme-toggle__label" id="theme-toggle-label">Dark</span>
+      </button>
+    </header>
+
+    <main id="main">
+      <!-- Intro / Header -->
+      <section class="intro" aria-labelledby="site-name">
+        <div class="intro__grid">
+          <div class="intro__text">
+            <h1 id="site-name" class="intro__name">Serban Cristian Tudosie <span class="intro__nick">(Cris)</span></h1>
+            <p class="intro__role">PhD Student in Computer Science, University College London · ML Research Engineer</p>
+
+            <div class="intro__bio">
+              <p>
+                I am a Computer Science PhD student at <a href="https://profiles.ucl.ac.uk/96775-serban-cristian-tudosie" target="_blank" rel="noopener">University College London</a> and a Marie Curie Research Assistant in the <a href="https://concise-project.eu/" target="_blank" rel="noopener">CONcISE</a> MSCA network. My work focuses on deep learning, bilevel optimisation, single-pixel computational imaging, model interpretability, and scientific software.
+              </p>
+              <p>
+                I enjoy working across research and engineering, from designing experiments and training neural networks to writing reliable PyTorch systems and real-time reconstruction pipelines. Previously, I researched antibody paratope prediction at Bayer in Berlin and NLP pipelines at IBM in Brussels.
+              </p>
+            </div>
+          </div>
+
+          <div class="intro__aside">
+            <figure class="intro__portrait">
+              <img
+                src="assets/avatar.jpg"
+                alt="Serban Cristian Tudosie"
+                width="148"
+                height="148"
+                class="intro__avatar"
+                decoding="async"
+              >
+            </figure>
+            <div class="intro__matrix" aria-hidden="true">
+              <canvas id="cmatrix-canvas" class="intro__matrix-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <ul class="contact-links" aria-label="Profiles and contact">
+          <li><a href="mailto:sc.tudosie@gmail.com">Email</a></li>
+          <li><a href="https://scholar.google.com/citations?user=nbf3W1UAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://github.com/CrisSherban" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/crissherban/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://orcid.org/0000-0001-6514-6658" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://profiles.ucl.ac.uk/96775-serban-cristian-tudosie" target="_blank" rel="noopener">UCL Profile</a></li>
+        </ul>
+      </section>
+
+      <!-- Publications (compact by default, expandable details) -->
+      <section id="publications" class="section" aria-labelledby="publications-heading">
+        <div class="section__head">
+          <h2 id="publications-heading" class="section__title">Publications</h2>
+          <div class="section__controls">
+            <span class="section__note">* Equal contribution</span>
+            <div class="sort-toggle" role="group" aria-label="Sort publications">
+              <button type="button" class="sort-toggle__btn" data-pub-sort="citations" aria-pressed="true">Citations</button>
+              <span class="sort-toggle__sep" aria-hidden="true">/</span>
+              <button type="button" class="sort-toggle__btn" data-pub-sort="date" aria-pressed="false">Date</button>
+            </div>
+            <button type="button" class="section__toggle" id="pub-expand-all" data-expand-group="publications" aria-pressed="false">Expand all</button>
+          </div>
+        </div>
+
+        <!-- PUBLICATIONS:START -->
+        <ol class="pub-list" id="pub-list">
+          <li class="pub" data-date="2025-12" data-year="2025" data-citations="3" data-order="0">
+            <div class="pub__year">Dec 2025</div>
+            <div class="pub__body">
+              <h3 class="pub__title">
+                <a href="https://arxiv.org/abs/2508.19068" target="_blank" rel="noopener">
+                  Learning Binary Sampling Patterns for Single-Pixel Imaging using Bilevel Optimisation
+                </a>
+              </h3>
+              <p class="pub__authors">
+                <strong>Serban Cristian Tudosie</strong>, Federico Simoni, Alexander Denker, Željko Kereta, Simon Arridge
+              </p>
+              <div class="pub__meta-row">
+                <span class="pub__venue"><em>NeurIPS 2025</em>, Learning to Sense Workshop · <span class="pub__distinction">Oral Presentation</span> · <span class="pub__cites">3 citations</span></span>
+                <div class="pub__links">
+                  <a href="https://arxiv.org/abs/2508.19068" target="_blank" rel="noopener">Preprint</a>
+                  <a href="https://github.com/CrisSherban/sppo" target="_blank" rel="noopener">Code</a>
+                  <a href="https://neurips.cc/virtual/2025/loc/san-diego/workshop/109563" target="_blank" rel="noopener">Workshop</a>
+                  <button type="button" class="link-btn" data-details-toggle="details-tudosie2025learning" data-group="publications" aria-expanded="false" aria-controls="details-tudosie2025learning">Details</button>
+                  <button type="button" class="link-btn" data-bib-toggle="bib-tudosie2025learning" aria-expanded="false" aria-controls="bib-tudosie2025learning">BibTeX</button>
+                </div>
+              </div>
+              <div class="pub__details" id="details-tudosie2025learning" hidden>
+                <p>
+                  Formulates hardware-compatible binary illumination pattern design for single-pixel cameras as a bilevel optimisation problem, pairing straight-through gradient estimation with variational regularisation (TDV) to outperform hand-crafted patterns under heavy undersampling.
+                </p>
+              </div>
+              <div class="bib-drawer" id="bib-tudosie2025learning" hidden>
+                <div class="bib-drawer__bar">
+                  <span class="bib-drawer__label">BibTeX</span>
+                  <button type="button" class="bib-copy" data-copy-target="bib-tudosie2025learning-code">Copy</button>
+                </div>
+                <pre><code id="bib-tudosie2025learning-code">@inproceedings{tudosie2025learning,
+  title={Learning Binary Sampling Patterns for Single-Pixel Imaging using Bilevel Optimisation},
+  author={Tudosie, Serban Cristian and Simoni, Federico and Denker, Alexander and Kereta, {\v{Z}}eljko and Arridge, Simon},
+  booktitle={NeurIPS Workshop on Learning to Sense},
+  year={2025},
+  note={Oral Presentation}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub" data-date="2026-03" data-year="2026" data-citations="2" data-order="1">
+            <div class="pub__year">Mar 2026</div>
+            <div class="pub__body">
+              <h3 class="pub__title">
+                <a href="https://doi.org/10.1364/OE.570525" target="_blank" rel="noopener">
+                  Computational 3D Multispectral Fluorescence Lifetime Microscopy
+                </a>
+              </h3>
+              <p class="pub__authors">
+                Federico Simoni*, <strong>Serban Cristian Tudosie*</strong>, Shivaprasad Varakkoth, Valerio Gandolfi, Simon Arridge, Andrea Farina, Cosimo D&#x27;Andrea
+              </p>
+              <div class="pub__meta-row">
+                <span class="pub__venue"><em>Optics Express</em>, 34(5), 8195–8207 · <span class="pub__distinction">Editors&#x27; Pick</span> · <span class="pub__cites">2 citations</span></span>
+                <div class="pub__links">
+                  <a href="https://doi.org/10.1364/OE.570525" target="_blank" rel="noopener">Paper</a>
+                  <a href="https://github.com/FluoLab/datafusion" target="_blank" rel="noopener">Code</a>
+                  <a href="https://doi.org/10.5281/zenodo.15496000" target="_blank" rel="noopener">Dataset</a>
+                  <button type="button" class="link-btn" data-details-toggle="details-simoni2026computational" data-group="publications" aria-expanded="false" aria-controls="details-simoni2026computational">Details</button>
+                  <button type="button" class="link-btn" data-bib-toggle="bib-simoni2026computational" aria-expanded="false" aria-controls="bib-simoni2026computational">BibTeX</button>
+                </div>
+              </div>
+              <div class="pub__details" id="details-simoni2026computational" hidden>
+                <p>
+                  Combines structured illumination microscopy (SIM) and single-pixel camera (SPC) acquisition with data fusion and compressive sensing to reconstruct five-dimensional datasets (3D space, spectrum, and fluorescence lifetime), validated on fluorescent beads and biological tissue samples.
+                </p>
+              </div>
+              <div class="bib-drawer" id="bib-simoni2026computational" hidden>
+                <div class="bib-drawer__bar">
+                  <span class="bib-drawer__label">BibTeX</span>
+                  <button type="button" class="bib-copy" data-copy-target="bib-simoni2026computational-code">Copy</button>
+                </div>
+                <pre><code id="bib-simoni2026computational-code">@article{simoni2026computational,
+  title={Computational 3D multispectral fluorescence lifetime microscopy},
+  author={Simoni, Federico and Tudosie, Serban Cristian and Varakkoth, Shivaprasad and Gandolfi, Valerio and Arridge, Simon and Farina, Andrea and D&#x27;Andrea, Cosimo},
+  journal={Optics Express},
+  volume={34},
+  number={5},
+  pages={8195--8207},
+  year={2026},
+  doi={10.1364/OE.570525}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub" data-date="2026-07" data-year="2026" data-citations="1" data-order="2">
+            <div class="pub__year">Jul 2026</div>
+            <div class="pub__body">
+              <h3 class="pub__title">
+                <a href="https://doi.org/10.1080/13645706.2026.2703160" target="_blank" rel="noopener">
+                  Artificial intelligence in medicine: a clinician-oriented guide and operational framework to evaluate new AI devices
+                </a>
+              </h3>
+              <p class="pub__authors">
+                Gabriel Szydlo Shein, <strong>Serban Cristian Tudosie</strong>, Stefan M. Jensen, Ronit Brodie, Sylvain Lecler, Michele Diana, Yoav Mintz
+              </p>
+              <div class="pub__meta-row">
+                <span class="pub__venue"><em>Minimally Invasive Therapy &amp; Allied Technologies</em>, 1–18 · <span class="pub__cites">1 citation</span></span>
+                <div class="pub__links">
+                  <a href="https://doi.org/10.1080/13645706.2026.2703160" target="_blank" rel="noopener">Paper</a>
+                  <button type="button" class="link-btn" data-details-toggle="details-shein2026artificial" data-group="publications" aria-expanded="false" aria-controls="details-shein2026artificial">Details</button>
+                  <button type="button" class="link-btn" data-bib-toggle="bib-shein2026artificial" aria-expanded="false" aria-controls="bib-shein2026artificial">BibTeX</button>
+                </div>
+              </div>
+              <div class="pub__details" id="details-shein2026artificial" hidden>
+                <p>
+                  Proposes a clinician-oriented operational framework to categorise and audit medical AI devices across visible front-end decision tools and embedded back-end reconstruction algorithms, pairing technical validation with clinical outcomes and failure-mode auditing.
+                </p>
+              </div>
+              <div class="bib-drawer" id="bib-shein2026artificial" hidden>
+                <div class="bib-drawer__bar">
+                  <span class="bib-drawer__label">BibTeX</span>
+                  <button type="button" class="bib-copy" data-copy-target="bib-shein2026artificial-code">Copy</button>
+                </div>
+                <pre><code id="bib-shein2026artificial-code">@article{shein2026artificial,
+  title={Artificial intelligence in medicine: a clinician-oriented guide and operational framework to evaluate new AI devices},
+  author={Szydlo Shein, Gabriel and Tudosie, Serban Cristian and Jensen, Stefan M. and Brodie, Ronit and Lecler, Sylvain and Diana, Michele and Mintz, Yoav},
+  journal={Minimally Invasive Therapy \&amp; Allied Technologies},
+  pages={1--18},
+  year={2026},
+  doi={10.1080/13645706.2026.2703160}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub" data-date="2023-09" data-year="2023" data-citations="1" data-order="3">
+            <div class="pub__year">Sep 2023</div>
+            <div class="pub__body">
+              <h3 class="pub__title">
+                <a href="https://doi.org/10.1007/978-3-031-42448-9_1" target="_blank" rel="noopener">
+                  Inception Models for Fashion Image Captioning: An Extensive Study on Multiple Datasets
+                </a>
+              </h3>
+              <p class="pub__authors">
+                Mirko Del Moro*, <strong>Serban Cristian Tudosie*</strong>, Francesco Vannoni*, Andrea Galassi, Federico Ruggeri
+              </p>
+              <div class="pub__meta-row">
+                <span class="pub__venue"><em>CLEF 2023</em>, Lecture Notes in Computer Science, vol. 14163, Springer · <span class="pub__cites">1 citation</span></span>
+                <div class="pub__links">
+                  <a href="https://doi.org/10.1007/978-3-031-42448-9_1" target="_blank" rel="noopener">Paper</a>
+                  <a href="https://github.com/NoLogicPlease/Visionizer" target="_blank" rel="noopener">Code</a>
+                  <button type="button" class="link-btn" data-details-toggle="details-delmoro2023inception" data-group="publications" aria-expanded="false" aria-controls="details-delmoro2023inception">Details</button>
+                  <button type="button" class="link-btn" data-bib-toggle="bib-delmoro2023inception" aria-expanded="false" aria-controls="bib-delmoro2023inception">BibTeX</button>
+                </div>
+              </div>
+              <div class="pub__details" id="details-delmoro2023inception" hidden>
+                <p>
+                  Benchmarks InceptionV3-based encoder-decoder captioning models without auxiliary attribute metadata across FACAD, InFashAI, and the newly curated Fashion-Cap dataset (290k+ images and 40k captions).
+                </p>
+              </div>
+              <div class="bib-drawer" id="bib-delmoro2023inception" hidden>
+                <div class="bib-drawer__bar">
+                  <span class="bib-drawer__label">BibTeX</span>
+                  <button type="button" class="bib-copy" data-copy-target="bib-delmoro2023inception-code">Copy</button>
+                </div>
+                <pre><code id="bib-delmoro2023inception-code">@inproceedings{delmoro2023inception,
+  title={Inception Models for Fashion Image Captioning: An Extensive Study on Multiple Datasets},
+  author={Del Moro, Mirko and Tudosie, Serban Cristian and Vannoni, Francesco and Galassi, Andrea and Ruggeri, Federico},
+  booktitle={Experimental IR Meets Multilinguality, Multimodality, and Interaction (CLEF 2023)},
+  series={Lecture Notes in Computer Science},
+  volume={14163},
+  publisher={Springer, Cham},
+  year={2023},
+  doi={10.1007/978-3-031-42448-9_1}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub" data-date="2026-12" data-year="2026" data-citations="0" data-order="4">
+            <div class="pub__year">Dec 2026</div>
+            <div class="pub__body">
+              <h3 class="pub__title">
+                <a href="https://arxiv.org/abs/2612.26611" target="_blank" rel="noopener">
+                  Generalised Deep Null Space Networks with Variational Selection Operators
+                </a>
+              </h3>
+              <p class="pub__authors">
+                Zihan Lin*, <strong>Serban Cristian Tudosie*</strong>, Simon Arridge, Željko Kereta, Martin Benning
+              </p>
+              <div class="pub__meta-row">
+                <span class="pub__venue">arXiv preprint (arXiv:2612.26611)</span>
+                <div class="pub__links">
+                  <a href="https://arxiv.org/abs/2612.26611" target="_blank" rel="noopener">Preprint</a>
+                  <button type="button" class="link-btn" data-details-toggle="details-lin2026generalised" data-group="publications" aria-expanded="false" aria-controls="details-lin2026generalised">Details</button>
+                  <button type="button" class="link-btn" data-bib-toggle="bib-lin2026generalised" aria-expanded="false" aria-controls="bib-lin2026generalised">BibTeX</button>
+                </div>
+              </div>
+              <div class="pub__details" id="details-lin2026generalised" hidden>
+                <p>
+                  Generalises Deep Null-Space Networks from Hilbert to Banach spaces by replacing the Moore-Penrose pseudoinverse with non-linear variational selection operators. Preserves unconditional data consistency while enabling zero-shot transfer across unseen forward-operator shifts without retraining.
+                </p>
+              </div>
+              <div class="bib-drawer" id="bib-lin2026generalised" hidden>
+                <div class="bib-drawer__bar">
+                  <span class="bib-drawer__label">BibTeX</span>
+                  <button type="button" class="bib-copy" data-copy-target="bib-lin2026generalised-code">Copy</button>
+                </div>
+                <pre><code id="bib-lin2026generalised-code">@article{lin2026generalised,
+  title={Generalised Deep Null Space Networks with Variational Selection Operators},
+  author={Lin, Zihan and Tudosie, Serban Cristian and Arridge, Simon and Kereta, {\v{Z}}eljko and Benning, Martin},
+  journal={arXiv preprint arXiv:2612.26611},
+  year={2026}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub pub--older" data-date="2026-05" data-year="2026" data-citations="0" data-order="5" hidden>
+            <div class="pub__year">May 2026</div>
+            <div class="pub__body">
+              <h3 class="pub__title">
+                <a href="https://doi.org/10.1117/12.3100226" target="_blank" rel="noopener">
+                  Real-time multidimensional tissue imaging, oxygenation, and FLIM mapping via computational imaging
+                </a>
+              </h3>
+              <p class="pub__authors">
+                Shivaprasad Varakkoth, <strong>Serban Cristian Tudosie</strong>, Gabriel S. Shein, Federico Simoni, Simon Arridge, Michele Diana, Andrea Farina, Cosimo D&#x27;Andrea
+              </p>
+              <div class="pub__meta-row">
+                <span class="pub__venue"><em>Unconventional Optical Imaging V</em> (SPIE), PC140830J</span>
+                <div class="pub__links">
+                  <a href="https://doi.org/10.1117/12.3100226" target="_blank" rel="noopener">Paper</a>
+                  <button type="button" class="link-btn" data-details-toggle="details-varakkoth2026realtime" data-group="publications" aria-expanded="false" aria-controls="details-varakkoth2026realtime">Details</button>
+                  <button type="button" class="link-btn" data-bib-toggle="bib-varakkoth2026realtime" aria-expanded="false" aria-controls="bib-varakkoth2026realtime">BibTeX</button>
+                </div>
+              </div>
+              <div class="pub__details" id="details-varakkoth2026realtime" hidden>
+                <p>
+                  Combines spatial frequency domain imaging (SFDI) and a time-resolved single-pixel camera with compressive sensing, deep learning, and data fusion for real-time tissue oxygenation, spectral, and fluorescence lifetime mapping.
+                </p>
+              </div>
+              <div class="bib-drawer" id="bib-varakkoth2026realtime" hidden>
+                <div class="bib-drawer__bar">
+                  <span class="bib-drawer__label">BibTeX</span>
+                  <button type="button" class="bib-copy" data-copy-target="bib-varakkoth2026realtime-code">Copy</button>
+                </div>
+                <pre><code id="bib-varakkoth2026realtime-code">@inproceedings{varakkoth2026realtime,
+  title={Real-time multidimensional tissue imaging, oxygenation, and FLIM mapping via computational imaging},
+  author={Varakkoth, Shivaprasad and Tudosie, Serban Cristian and Shein, Gabriel S. and Simoni, Federico and Arridge, Simon and Diana, Michele and Farina, Andrea and D&#x27;Andrea, Cosimo},
+  booktitle={Unconventional Optical Imaging V},
+  publisher={SPIE},
+  pages={PC140830J},
+  year={2026},
+  doi={10.1117/12.3100226}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub pub--older" data-date="2025-07" data-year="2025" data-citations="0" data-order="6" hidden>
+            <div class="pub__year">Jul 2025</div>
+            <div class="pub__body">
+              <h3 class="pub__title">
+                <a href="https://arxiv.org/abs/2507.18740" target="_blank" rel="noopener">
+                  Learned Single-Pixel Fluorescence Microscopy
+                </a>
+              </h3>
+              <p class="pub__authors">
+                <strong>Serban Cristian Tudosie</strong>, Valerio Gandolfi, Shivaprasad Varakkoth, Andrea Farina, Cosimo D&#x27;Andrea, Simon Arridge
+              </p>
+              <div class="pub__meta-row">
+                <span class="pub__venue">arXiv preprint (arXiv:2507.18740)</span>
+                <div class="pub__links">
+                  <a href="https://arxiv.org/abs/2507.18740" target="_blank" rel="noopener">Preprint</a>
+                  <button type="button" class="link-btn" data-details-toggle="details-tudosie2025learned" data-group="publications" aria-expanded="false" aria-controls="details-tudosie2025learned">Details</button>
+                  <button type="button" class="link-btn" data-bib-toggle="bib-tudosie2025learned" aria-expanded="false" aria-controls="bib-tudosie2025learned">BibTeX</button>
+                </div>
+              </div>
+              <div class="pub__details" id="details-tudosie2025learned" hidden>
+                <p>
+                  Uses a self-supervised autoencoder to jointly learn the spatial illumination matrix and reconstruction decoder for single-pixel fluorescence microscopy, improving reconstruction speed and multispectral imaging quality.
+                </p>
+              </div>
+              <div class="bib-drawer" id="bib-tudosie2025learned" hidden>
+                <div class="bib-drawer__bar">
+                  <span class="bib-drawer__label">BibTeX</span>
+                  <button type="button" class="bib-copy" data-copy-target="bib-tudosie2025learned-code">Copy</button>
+                </div>
+                <pre><code id="bib-tudosie2025learned-code">@article{tudosie2025learned,
+  title={Learned Single-Pixel Fluorescence Microscopy},
+  author={Tudosie, Serban Cristian and Gandolfi, Valerio and Varakkoth, Shivaprasad and Farina, Andrea and D&#x27;Andrea, Cosimo and Arridge, Simon},
+  journal={arXiv preprint arXiv:2507.18740},
+  year={2025}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub pub--older" data-date="2025-06" data-year="2025" data-citations="0" data-order="7" hidden>
+            <div class="pub__year">Jun 2025</div>
+            <div class="pub__body">
+              <h3 class="pub__title">
+                <a href="https://doi.org/10.1364/ECBO.2025.S2A.3" target="_blank" rel="noopener">
+                  Multispectral depth-resolved fluorescence lifetime microscopy using computational imaging
+                </a>
+              </h3>
+              <p class="pub__authors">
+                Shivaprasad Varakkoth, Valerio Gandolfi, Federico Simoni, <strong>Serban Cristian Tudosie</strong>, Simon Arridge, Andrea Farina, Cosimo D&#x27;Andrea
+              </p>
+              <div class="pub__meta-row">
+                <span class="pub__venue"><em>European Conference on Biomedical Optics (ECBO)</em>, S2A.3</span>
+                <div class="pub__links">
+                  <a href="https://doi.org/10.1364/ECBO.2025.S2A.3" target="_blank" rel="noopener">Paper</a>
+                  <a href="https://doi.org/10.1117/12.3098033" target="_blank" rel="noopener">SPIE</a>
+                  <button type="button" class="link-btn" data-details-toggle="details-varakkoth2025multispectral" data-group="publications" aria-expanded="false" aria-controls="details-varakkoth2025multispectral">Details</button>
+                  <button type="button" class="link-btn" data-bib-toggle="bib-varakkoth2025multispectral" aria-expanded="false" aria-controls="bib-varakkoth2025multispectral">BibTeX</button>
+                </div>
+              </div>
+              <div class="pub__details" id="details-varakkoth2025multispectral" hidden>
+                <p>
+                  Presents a wide-field depth-resolved multispectral fluorescence lifetime microscopy framework integrating compressive sensing, single-pixel imaging, and data fusion to reduce acquisition time for multidimensional biological samples.
+                </p>
+              </div>
+              <div class="bib-drawer" id="bib-varakkoth2025multispectral" hidden>
+                <div class="bib-drawer__bar">
+                  <span class="bib-drawer__label">BibTeX</span>
+                  <button type="button" class="bib-copy" data-copy-target="bib-varakkoth2025multispectral-code">Copy</button>
+                </div>
+                <pre><code id="bib-varakkoth2025multispectral-code">@inproceedings{varakkoth2025multispectral,
+  title={Multispectral depth-resolved fluorescence lifetime microscopy using computational imaging},
+  author={Varakkoth, Shivaprasad and Gandolfi, Valerio and Simoni, Federico and Tudosie, Serban Cristian and Arridge, Simon and Farina, Andrea and D&#x27;Andrea, Cosimo},
+  booktitle={European Conferences on Biomedical Optics (ECBO)},
+  pages={S2A.3},
+  year={2025},
+  doi={10.1364/ECBO.2025.S2A.3}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub pub--older" data-date="2023-09" data-year="2023" data-citations="0" data-order="8" hidden>
+            <div class="pub__year">Sep 2023</div>
+            <div class="pub__body">
+              <h3 class="pub__title">
+                <a href="https://github.com/bayer-science-for-a-better-life/topefind-public" target="_blank" rel="noopener">
+                  Interpretable Models Explain Current Paratope Prediction Limitations
+                </a>
+              </h3>
+              <p class="pub__authors">
+                <strong>Serban Cristian Tudosie</strong>, Pedro B. P. S. Reis, Adrien Bitton, Sven H. Giese, Santiago D. Villalba
+              </p>
+              <div class="pub__meta-row">
+                <span class="pub__venue">Poster at <a href="https://europeanrosettacon.org/" target="_blank" rel="noopener">European RosettaCon 2023</a></span>
+                <div class="pub__links">
+                  <a href="https://github.com/bayer-science-for-a-better-life/topefind-public" target="_blank" rel="noopener">Code</a>
+                  <a href="https://bayer-science-for-a-better-life.github.io/topefind-public/topefind/dashboard/dashboard.html" target="_blank" rel="noopener">Dashboard</a>
+                  <a href="https://github.com/bayer-science-for-a-better-life/topefind-public/blob/main/resources/images/Topefind@RosettaCon.pdf" target="_blank" rel="noopener">Poster</a>
+                  <button type="button" class="link-btn" data-details-toggle="details-tudosie2023interpretable" data-group="publications" aria-expanded="false" aria-controls="details-tudosie2023interpretable">Details</button>
+                  <button type="button" class="link-btn" data-bib-toggle="bib-tudosie2023interpretable" aria-expanded="false" aria-controls="bib-tudosie2023interpretable">BibTeX</button>
+                </div>
+              </div>
+              <div class="pub__details" id="details-tudosie2023interpretable" hidden>
+                <p>
+                  Examines failure modes and benchmark pitfalls in deep learning antibody-antigen paratope prediction using interpretable baselines, ESM2 protein embeddings, AlphaFold Multimer contacts, and an interactive Panel evaluation dashboard.
+                </p>
+              </div>
+              <div class="bib-drawer" id="bib-tudosie2023interpretable" hidden>
+                <div class="bib-drawer__bar">
+                  <span class="bib-drawer__label">BibTeX</span>
+                  <button type="button" class="bib-copy" data-copy-target="bib-tudosie2023interpretable-code">Copy</button>
+                </div>
+                <pre><code id="bib-tudosie2023interpretable-code">@misc{tudosie2023interpretable,
+  title={Interpretable Models Explain Current Paratope Prediction Limitations},
+  author={Tudosie, Serban Cristian and Reis, Pedro B. P. S. and Bitton, Adrien and Giese, Sven H. and Villalba, Santiago D.},
+  howpublished={Poster presented at European RosettaCon 2023},
+  year={2023},
+  url={https://github.com/bayer-science-for-a-better-life/topefind-public}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <div class="pub-more">
+          <button type="button" class="pub-more__btn" id="pub-show-older" aria-expanded="false" data-older-count="4" data-visible-limit="5">
+            <span class="pub-more__label">Show 4 more publications</span>
+            <svg class="pub-more__chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+        <!-- PUBLICATIONS:END -->
+      </section>
+
+      <!-- Work Experience (Karpathy-style vertical timeline) -->
+      <section id="experience" class="section" aria-labelledby="experience-heading">
+        <div class="section__head">
+          <h2 id="experience-heading" class="section__title">Experience</h2>
+          <div class="section__controls">
+            <button type="button" class="section__toggle" id="exp-expand-all" data-expand-group="experience" aria-pressed="false">Expand all</button>
+          </div>
+        </div>
+
+        <ol class="timeline timeline--compact">
+          <li class="timeline__item timeline__item--current">
+            <div class="timeline__meta">
+              <span class="timeline__timespan">Nov 2023 – Jan 2027</span>
+              <span class="timeline__location">London, UK</span>
+            </div>
+            <div class="timeline__content">
+              <h3 class="timeline__heading">University College London</h3>
+              <div class="timeline__role-row">
+                <p class="timeline__role">Marie Curie Research Assistant (PhD Researcher)</p>
+                <button type="button" class="link-btn" data-details-toggle="exp-ucl-phd" data-group="experience" aria-expanded="false" aria-controls="exp-ucl-phd">Details</button>
+              </div>
+              <div class="timeline__details" id="exp-ucl-phd" hidden>
+                <p>
+                  Developing bilevel optimisation and learned-sampling methods in PyTorch for single-pixel computational imaging within the <a href="https://concise-project.eu/" target="_blank" rel="noopener">CONcISE MSCA project</a>. Built real-time 3D multispectral fluorescence lifetime microscopy pipelines, open-source software, and public datasets with labs at Politecnico di Milano and CWI Amsterdam.
+                </p>
+              </div>
+            </div>
+          </li>
+
+          <li class="timeline__item">
+            <div class="timeline__meta">
+              <span class="timeline__timespan">2024 – 2026</span>
+              <span class="timeline__location">London, UK</span>
+            </div>
+            <div class="timeline__content">
+              <h3 class="timeline__heading">University College London</h3>
+              <div class="timeline__role-row">
+                <p class="timeline__role">Teaching Assistant</p>
+                <button type="button" class="link-btn" data-details-toggle="exp-ucl-ta" data-group="experience" aria-expanded="false" aria-controls="exp-ucl-ta">Details</button>
+              </div>
+              <div class="timeline__details" id="exp-ucl-ta" hidden>
+                <p>
+                  <em>Solving Inverse Problems with Data-Driven Models</em> (2025–2026) and <em>Inverse Problems in Imaging</em> (2024–2026).
+                </p>
+              </div>
+            </div>
+          </li>
+
+          <li class="timeline__item">
+            <div class="timeline__meta">
+              <span class="timeline__timespan">Jul 2022 – Aug 2023</span>
+              <span class="timeline__location">Berlin, Germany</span>
+            </div>
+            <div class="timeline__content">
+              <h3 class="timeline__heading">Bayer</h3>
+              <div class="timeline__role-row">
+                <p class="timeline__role">Machine Learning Researcher</p>
+                <button type="button" class="link-btn" data-details-toggle="exp-bayer" data-group="experience" aria-expanded="false" aria-controls="exp-bayer">Details</button>
+              </div>
+              <div class="timeline__details" id="exp-bayer" hidden>
+                <p>
+                  Researched Transformer-based protein embeddings and deep learning models for antibody-antigen paratope prediction in the Machine Learning Research group. Built <a href="https://github.com/bayer-science-for-a-better-life/topefind-public" target="_blank" rel="noopener">topefind-public</a> with CI/CD, automated tests, packaging, and an interactive evaluation dashboard.
+                </p>
+              </div>
+            </div>
+          </li>
+
+          <li class="timeline__item">
+            <div class="timeline__meta">
+              <span class="timeline__timespan">Apr 2022 – Jul 2022</span>
+              <span class="timeline__location">Brussels, Belgium</span>
+            </div>
+            <div class="timeline__content">
+              <h3 class="timeline__heading">IBM</h3>
+              <div class="timeline__role-row">
+                <p class="timeline__role">Data Science Intern (NLP)</p>
+                <button type="button" class="link-btn" data-details-toggle="exp-ibm" data-group="experience" aria-expanded="false" aria-controls="exp-ibm">Details</button>
+              </div>
+              <div class="timeline__details" id="exp-ibm" hidden>
+                <p>
+                  Researched, built, and evaluated natural language processing models and text processing pipelines.
+                </p>
+              </div>
+            </div>
+          </li>
+
+          <li class="timeline__item">
+            <div class="timeline__meta">
+              <span class="timeline__timespan">Jan 2019 – Jan 2021</span>
+              <span class="timeline__location">Florence, Italy</span>
+            </div>
+            <div class="timeline__content">
+              <h3 class="timeline__heading">Tecnocasa</h3>
+              <div class="timeline__role-row">
+                <p class="timeline__role">Data Specialist, Python Programmer</p>
+                <button type="button" class="link-btn" data-details-toggle="exp-tecnocasa" data-group="experience" aria-expanded="false" aria-controls="exp-tecnocasa">Details</button>
+              </div>
+              <div class="timeline__details" id="exp-tecnocasa" hidden>
+                <p>
+                  Built a Python application to automate complex form-filling workflows, cutting 365 days of manual work down to 24 hours.
+                </p>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Academic Visits (matching vertical timeline) -->
+      <section id="visits" class="section" aria-labelledby="visits-heading">
+        <div class="section__head">
+          <h2 id="visits-heading" class="section__title">Research Visits</h2>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline__item">
+            <div class="timeline__meta">
+              <span class="timeline__timespan">May 2026 – Jul 2026</span>
+              <span class="timeline__timespan">Apr 2024 – Jul 2024</span>
+              <span class="timeline__location">Milan, Italy</span>
+            </div>
+            <div class="timeline__content">
+              <h3 class="timeline__heading">Politecnico di Milano - Department of Physics</h3>
+              <p class="timeline__desc">
+                Implemented real-time single-pixel fluorescence lifetime microscopy software and acquired biological datasets across two research visits.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline__item">
+            <div class="timeline__meta">
+              <span class="timeline__timespan">Oct 2025 – Dec 2025</span>
+              <span class="timeline__location">Amsterdam, Netherlands</span>
+            </div>
+            <div class="timeline__content">
+              <h3 class="timeline__heading">CWI - Computational Imaging</h3>
+              <p class="timeline__desc">
+                Research collaboration on real-time multispectral fluorescence lifetime microscopy reconstruction.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Education (Karpathy-style vertical timeline) -->
+      <section id="education" class="section" aria-labelledby="education-heading">
+        <div class="section__head">
+          <h2 id="education-heading" class="section__title">Education</h2>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline__item timeline__item--current">
+            <div class="timeline__meta">
+              <span class="timeline__timespan">Nov 2023 – Sep 2027</span>
+              <span class="timeline__location">London, UK</span>
+            </div>
+            <div class="timeline__content">
+              <h3 class="timeline__heading">University College London</h3>
+              <p class="timeline__role">
+                <a href="https://www.ucl.ac.uk/prospective-students/graduate/research-degrees/computer-science-mphil-phd" target="_blank" rel="noopener">Doctor of Philosophy in Computer Science</a>
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline__item">
+            <div class="timeline__meta">
+              <span class="timeline__timespan">Oct 2020 – Feb 2023</span>
+              <span class="timeline__location">Bologna, Italy</span>
+            </div>
+            <div class="timeline__content">
+              <h3 class="timeline__heading">Alma Mater Studiorum - University of Bologna</h3>
+              <p class="timeline__role">
+                <a href="https://corsi.unibo.it/2cycle/artificial-intelligence" target="_blank" rel="noopener">Master of Science in Artificial Intelligence</a>
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline__item">
+            <div class="timeline__meta">
+              <span class="timeline__timespan">Sep 2017 – Oct 2020</span>
+              <span class="timeline__location">Florence, Italy</span>
+            </div>
+            <div class="timeline__content">
+              <h3 class="timeline__heading">University of Florence</h3>
+              <p class="timeline__role">
+                <a href="https://www.ing-inl.unifi.it/index.html?newlang=eng" target="_blank" rel="noopener">Bachelor of Science in Computer Science &amp; Engineering</a>
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Awards -->
+      <section id="awards" class="section" aria-labelledby="awards-heading">
+        <div class="section__head">
+          <h2 id="awards-heading" class="section__title">Awards</h2>
+        </div>
+
+        <ul class="compact-list">
+          <li class="compact-item">
+            <span class="compact-item__date">Feb 2025</span>
+            <div class="compact-item__body">
+              <strong>Analyst Presentation Prize</strong> - 3rd edition of the Biophotonics and Artificial Intelligence School, Royal Society of Chemistry.
+              <a href="https://drive.google.com/thumbnail?id=1RqtUEnh23ATyeGOt3P41IPf5H4ATQuII&sz=w2560" target="_blank" rel="noopener">Certificate</a>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Serban Cristian (Cris) Tudosie · London, UK</p>
+      <p><a href="mailto:sc.tudosie@gmail.com">sc.tudosie@gmail.com</a></p>
+    </footer>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
