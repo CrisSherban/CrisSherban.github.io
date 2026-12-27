@@ -785,6 +785,10 @@ a:hover {
   margin-top: 0;
 }
 
+.timeline__role-row .link-btn {
+  margin-left: auto;
+}
+
 .timeline__details {
   margin-top: 0.55rem;
   padding-left: 0.9rem;
