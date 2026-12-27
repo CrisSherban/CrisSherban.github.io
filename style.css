@@ -576,54 +576,6 @@ a:hover {
   max-width: 72ch;
 }
 
-/* BibTeX drawer */
-.bib-drawer {
-  margin-top: 0.7rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.bib-drawer__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.38rem 0.75rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.bib-drawer__label {
-  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.75rem;
-  color: var(--ink-muted);
-}
-
-.bib-copy {
-  background: none;
-  border: 0;
-  padding: 0.15rem 0.35rem;
-  font-family: inherit;
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--accent);
-  cursor: pointer;
-}
-
-.bib-copy:hover {
-  color: var(--accent-hover);
-  text-decoration: underline;
-}
-
-.bib-drawer pre {
-  padding: 0.75rem 0.9rem;
-  overflow-x: auto;
-  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.79rem;
-  line-height: 1.55;
-  color: var(--ink);
-}
-
 /* Older publications expand control */
 .pub-more {
   margin-top: 1.35rem;

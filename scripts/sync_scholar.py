@@ -350,25 +350,6 @@ def build_new_publication(raw: dict, existing_ids: set[str]) -> dict:
         suffix += 1
     existing_ids.add(pub_id)
 
-    bib_authors = " and ".join(author_names)
-    bib_lines = [
-        f"@article{{{pub_id},",
-        f"  title={{{title}}},",
-        f"  author={{{bib_authors}}},",
-    ]
-    if arxiv_id:
-        bib_lines.append(f"  journal={{arXiv preprint arXiv:{arxiv_id}}},")
-    elif cr and cr.get("venue"):
-        bib_lines.append(f"  journal={{{cr['venue']}}},")
-    elif venue_clean:
-        bib_lines.append(f"  journal={{{venue_clean}}},")
-    if year:
-        bib_lines.append(f"  year={{{year}}},")
-    if doi:
-        bib_lines.append(f"  doi={{{doi}}},")
-    bib_lines[-1] = bib_lines[-1].rstrip(",")
-    bib_lines.append("}")
-
     # Resolve exact YYYY-MM date from arXiv ID, CrossRef, or OpenAlex
     date_ym = raw.get("date") or ""
     if arxiv_id and re.match(r"^(\d{2})(\d{2})\.", arxiv_id):
@@ -395,7 +376,6 @@ def build_new_publication(raw: dict, existing_ids: set[str]) -> dict:
         "primary_url": primary_url,
         "links": links,
         "summary": "",
-        "bibtex": "\n".join(bib_lines),
     }
 
 
@@ -510,7 +490,6 @@ def render_publication_item(pub: dict, index: int, is_older: bool) -> str:
     venue_full = " · ".join(venue_parts)
 
     summary = (pub.get("summary") or "").strip()
-    bibtex = (pub.get("bibtex") or "").strip()
 
     action_parts = []
     for link in pub.get("links") or []:
@@ -524,12 +503,6 @@ def render_publication_item(pub: dict, index: int, is_older: bool) -> str:
             f'data-details-toggle="details-{pid}" data-group="publications" '
             f'aria-expanded="false" aria-controls="details-{pid}">Details</button>'
         )
-    if bibtex:
-        action_parts.append(
-            f'<button type="button" class="link-btn" '
-            f'data-bib-toggle="bib-{pid}" aria-expanded="false" '
-            f'aria-controls="bib-{pid}">BibTeX</button>'
-        )
 
     links_block = "\n                  ".join(action_parts)
 
@@ -540,19 +513,6 @@ def render_publication_item(pub: dict, index: int, is_older: bool) -> str:
             f"                <p>\n"
             f"                  {html.escape(summary)}\n"
             f"                </p>\n"
-            f"              </div>"
-        )
-
-    bib_block = ""
-    if bibtex:
-        bib_block = (
-            f'\n              <div class="bib-drawer" id="bib-{pid}" hidden>\n'
-            f'                <div class="bib-drawer__bar">\n'
-            f'                  <span class="bib-drawer__label">BibTeX</span>\n'
-            f'                  <button type="button" class="bib-copy" '
-            f'data-copy-target="bib-{pid}-code">Copy</button>\n'
-            f"                </div>\n"
-            f'                <pre><code id="bib-{pid}-code">{html.escape(bibtex)}</code></pre>\n'
             f"              </div>"
         )
 
@@ -578,8 +538,7 @@ def render_publication_item(pub: dict, index: int, is_older: bool) -> str:
         f"                  {links_block}\n"
         f"                </div>\n"
         f"              </div>"
-        f"{details_block}"
-        f"{bib_block}\n"
+        f"{details_block}\n"
         f"            </div>\n"
         f"          </li>"
     )

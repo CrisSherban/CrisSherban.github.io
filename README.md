@@ -4,9 +4,9 @@ Minimalist static portfolio website for [crissherban.github.io](https://crissher
 
 ## Structure
 
-- `index.html` - Main page (bio with portrait, latest 5 publications with expand arrow for older papers and expandable details/BibTeX, vertical timelines for experience, research visits, and education, and awards)
+- `index.html` - Main page (bio with portrait, latest 5 publications with expand arrow for older papers and expandable details, vertical timelines for experience, research visits, and education, awards, and life)
 - `style.css` - Responsive light and dark theme styling
-- `script.js` - Theme toggle persistence (`localStorage` + `prefers-color-scheme`), expandable publication/experience details, older-publications toggle, and BibTeX copy interactions
+- `script.js` - Theme toggle persistence (`localStorage` + `prefers-color-scheme`), expandable publication/experience/life details, and publication sorting/pagination
 - `data/publications.json` - Structured source of truth for publications (including manually curated links, equal-contribution flags, and summaries)
 - `scripts/sync_scholar.py` - Zero-dependency Python script that fetches new publications from Google Scholar (with OpenAlex ORCID fallback and CrossRef metadata enrichment) and re-renders the Publications block in `index.html`
 - `.github/workflows/sync-scholar.yml` - Monthly GitHub Action (`cron: "0 6 1 * *"`, plus manual `workflow_dispatch`) that runs the sync script and commits any newly added publications

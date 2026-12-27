@@ -216,58 +216,6 @@
     });
   });
 
-  // Inline BibTeX drawers
-  document.querySelectorAll('[data-bib-toggle]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      const targetId = button.getAttribute('data-bib-toggle');
-      const drawer = targetId ? document.getElementById(targetId) : null;
-      if (!drawer) return;
-
-      const isOpen = !drawer.hidden;
-      drawer.hidden = isOpen;
-      button.setAttribute('aria-expanded', String(!isOpen));
-    });
-  });
-
-  // Copy BibTeX to clipboard
-  document.querySelectorAll('[data-copy-target]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      const targetId = button.getAttribute('data-copy-target');
-      const codeEl = targetId ? document.getElementById(targetId) : null;
-      if (!codeEl) return;
-
-      const text = codeEl.textContent || '';
-      const finish = function (label) {
-        button.textContent = label;
-        window.setTimeout(function () {
-          button.textContent = 'Copy';
-        }, 1600);
-      };
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(
-          function () { finish('Copied'); },
-          function () { finish('Copy failed'); }
-        );
-      } else {
-        const range = document.createRange();
-        range.selectNodeContents(codeEl);
-        const sel = window.getSelection();
-        if (sel) {
-          sel.removeAllRanges();
-          sel.addRange(range);
-          try {
-            document.execCommand('copy');
-            finish('Copied');
-          } catch (err) {
-            finish('Copy failed');
-          }
-          sel.removeAllRanges();
-        }
-      }
-    });
-  });
-
   // Minimal theme-aware cmatrix waterfall below portrait (side-by-side on mobile)
   // Easter egg: clicking accelerates it; 5th click bursts across the entire page.
   const matrixCanvas = document.getElementById('cmatrix-canvas');

@@ -21,8 +21,7 @@
       { "label": "Code", "url": "https://github.com/CrisSherban/sppo" },
       { "label": "Workshop", "url": "https://neurips.cc/virtual/2025/loc/san-diego/workshop/109563" }
     ],
-    "summary": "Formulates hardware-compatible binary illumination pattern design for single-pixel cameras as a bilevel optimisation problem, pairing straight-through gradient estimation with variational regularisation (TDV) to outperform hand-crafted patterns under heavy undersampling.",
-    "bibtex": "@inproceedings{tudosie2025learning,\n  title={Learning Binary Sampling Patterns for Single-Pixel Imaging using Bilevel Optimisation},\n  author={Tudosie, Serban Cristian and Simoni, Federico and Denker, Alexander and Kereta, {\\v{Z}}eljko and Arridge, Simon},\n  booktitle={NeurIPS Workshop on Learning to Sense},\n  year={2025},\n  note={Oral Presentation}\n}"
+    "summary": "Formulates hardware-compatible binary illumination pattern design for single-pixel cameras as a bilevel optimisation problem, pairing straight-through gradient estimation with variational regularisation (TDV) to outperform hand-crafted patterns under heavy undersampling."
   },
   {
     "id": "simoni2026computational",
@@ -48,8 +47,7 @@
       { "label": "Code", "url": "https://github.com/FluoLab/datafusion" },
       { "label": "Dataset", "url": "https://doi.org/10.5281/zenodo.15496000" }
     ],
-    "summary": "Combines structured illumination microscopy (SIM) and single-pixel camera (SPC) acquisition with data fusion and compressive sensing to reconstruct five-dimensional datasets (3D space, spectrum, and fluorescence lifetime), validated on fluorescent beads and biological tissue samples.",
-    "bibtex": "@article{simoni2026computational,\n  title={Computational 3D multispectral fluorescence lifetime microscopy},\n  author={Simoni, Federico and Tudosie, Serban Cristian and Varakkoth, Shivaprasad and Gandolfi, Valerio and Arridge, Simon and Farina, Andrea and D'Andrea, Cosimo},\n  journal={Optics Express},\n  volume={34},\n  number={5},\n  pages={8195--8207},\n  year={2026},\n  doi={10.1364/OE.570525}\n}"
+    "summary": "Combines structured illumination microscopy (SIM) and single-pixel camera (SPC) acquisition with data fusion and compressive sensing to reconstruct five-dimensional datasets (3D space, spectrum, and fluorescence lifetime), validated on fluorescent beads and biological tissue samples."
   },
   {
     "id": "shein2026artificial",
@@ -73,8 +71,7 @@
     "links": [
       { "label": "Paper", "url": "https://doi.org/10.1080/13645706.2026.2703160" }
     ],
-    "summary": "Proposes a clinician-oriented operational framework to categorise and audit medical AI devices across visible front-end decision tools and embedded back-end reconstruction algorithms, pairing technical validation with clinical outcomes and failure-mode auditing.",
-    "bibtex": "@article{shein2026artificial,\n  title={Artificial intelligence in medicine: a clinician-oriented guide and operational framework to evaluate new AI devices},\n  author={Szydlo Shein, Gabriel and Tudosie, Serban Cristian and Jensen, Stefan M. and Brodie, Ronit and Lecler, Sylvain and Diana, Michele and Mintz, Yoav},\n  journal={Minimally Invasive Therapy \\& Allied Technologies},\n  pages={1--18},\n  year={2026},\n  doi={10.1080/13645706.2026.2703160}\n}"
+    "summary": "Proposes a clinician-oriented operational framework to categorise and audit medical AI devices across visible front-end decision tools and embedded back-end reconstruction algorithms, pairing technical validation with clinical outcomes and failure-mode auditing."
   },
   {
     "id": "delmoro2023inception",
@@ -97,8 +94,7 @@
       { "label": "Paper", "url": "https://doi.org/10.1007/978-3-031-42448-9_1" },
       { "label": "Code", "url": "https://github.com/NoLogicPlease/Visionizer" }
     ],
-    "summary": "Benchmarks InceptionV3-based encoder-decoder captioning models without auxiliary attribute metadata across FACAD, InFashAI, and the newly curated Fashion-Cap dataset (290k+ images and 40k captions).",
-    "bibtex": "@inproceedings{delmoro2023inception,\n  title={Inception Models for Fashion Image Captioning: An Extensive Study on Multiple Datasets},\n  author={Del Moro, Mirko and Tudosie, Serban Cristian and Vannoni, Francesco and Galassi, Andrea and Ruggeri, Federico},\n  booktitle={Experimental IR Meets Multilinguality, Multimodality, and Interaction (CLEF 2023)},\n  series={Lecture Notes in Computer Science},\n  volume={14163},\n  publisher={Springer, Cham},\n  year={2023},\n  doi={10.1007/978-3-031-42448-9_1}\n}"
+    "summary": "Benchmarks InceptionV3-based encoder-decoder captioning models without auxiliary attribute metadata across FACAD, InFashAI, and the newly curated Fashion-Cap dataset (290k+ images and 40k captions)."
   },
   {
     "id": "lin2026generalised",
@@ -120,8 +116,7 @@
     "links": [
       { "label": "Preprint", "url": "https://arxiv.org/abs/2612.26611" }
     ],
-    "summary": "Generalises Deep Null-Space Networks from Hilbert to Banach spaces by replacing the Moore-Penrose pseudoinverse with non-linear variational selection operators. Preserves unconditional data consistency while enabling zero-shot transfer across unseen forward-operator shifts without retraining.",
-    "bibtex": "@article{lin2026generalised,\n  title={Generalised Deep Null Space Networks with Variational Selection Operators},\n  author={Lin, Zihan and Tudosie, Serban Cristian and Arridge, Simon and Kereta, {\\v{Z}}eljko and Benning, Martin},\n  journal={arXiv preprint arXiv:2612.26611},\n  year={2026}\n}"
+    "summary": "Generalises Deep Null-Space Networks from Hilbert to Banach spaces by replacing the Moore-Penrose pseudoinverse with non-linear variational selection operators. Preserves unconditional data consistency while enabling zero-shot transfer across unseen forward-operator shifts without retraining."
   },
   {
     "id": "varakkoth2026realtime",
@@ -146,8 +141,7 @@
     "links": [
       { "label": "Paper", "url": "https://doi.org/10.1117/12.3100226" }
     ],
-    "summary": "Combines spatial frequency domain imaging (SFDI) and a time-resolved single-pixel camera with compressive sensing, deep learning, and data fusion for real-time tissue oxygenation, spectral, and fluorescence lifetime mapping.",
-    "bibtex": "@inproceedings{varakkoth2026realtime,\n  title={Real-time multidimensional tissue imaging, oxygenation, and FLIM mapping via computational imaging},\n  author={Varakkoth, Shivaprasad and Tudosie, Serban Cristian and Shein, Gabriel S. and Simoni, Federico and Arridge, Simon and Diana, Michele and Farina, Andrea and D'Andrea, Cosimo},\n  booktitle={Unconventional Optical Imaging V},\n  publisher={SPIE},\n  pages={PC140830J},\n  year={2026},\n  doi={10.1117/12.3100226}\n}"
+    "summary": "Combines spatial frequency domain imaging (SFDI) and a time-resolved single-pixel camera with compressive sensing, deep learning, and data fusion for real-time tissue oxygenation, spectral, and fluorescence lifetime mapping."
   },
   {
     "id": "tudosie2025learned",
@@ -170,8 +164,7 @@
     "links": [
       { "label": "Preprint", "url": "https://arxiv.org/abs/2507.18740" }
     ],
-    "summary": "Uses a self-supervised autoencoder to jointly learn the spatial illumination matrix and reconstruction decoder for single-pixel fluorescence microscopy, improving reconstruction speed and multispectral imaging quality.",
-    "bibtex": "@article{tudosie2025learned,\n  title={Learned Single-Pixel Fluorescence Microscopy},\n  author={Tudosie, Serban Cristian and Gandolfi, Valerio and Varakkoth, Shivaprasad and Farina, Andrea and D'Andrea, Cosimo and Arridge, Simon},\n  journal={arXiv preprint arXiv:2507.18740},\n  year={2025}\n}"
+    "summary": "Uses a self-supervised autoencoder to jointly learn the spatial illumination matrix and reconstruction decoder for single-pixel fluorescence microscopy, improving reconstruction speed and multispectral imaging quality."
   },
   {
     "id": "varakkoth2025multispectral",
@@ -196,8 +189,7 @@
       { "label": "Paper", "url": "https://doi.org/10.1364/ECBO.2025.S2A.3" },
       { "label": "SPIE", "url": "https://doi.org/10.1117/12.3098033" }
     ],
-    "summary": "Presents a wide-field depth-resolved multispectral fluorescence lifetime microscopy framework integrating compressive sensing, single-pixel imaging, and data fusion to reduce acquisition time for multidimensional biological samples.",
-    "bibtex": "@inproceedings{varakkoth2025multispectral,\n  title={Multispectral depth-resolved fluorescence lifetime microscopy using computational imaging},\n  author={Varakkoth, Shivaprasad and Gandolfi, Valerio and Simoni, Federico and Tudosie, Serban Cristian and Arridge, Simon and Farina, Andrea and D'Andrea, Cosimo},\n  booktitle={European Conferences on Biomedical Optics (ECBO)},\n  pages={S2A.3},\n  year={2025},\n  doi={10.1364/ECBO.2025.S2A.3}\n}"
+    "summary": "Presents a wide-field depth-resolved multispectral fluorescence lifetime microscopy framework integrating compressive sensing, single-pixel imaging, and data fusion to reduce acquisition time for multidimensional biological samples."
   },
   {
     "id": "tudosie2023interpretable",
@@ -221,7 +213,6 @@
       { "label": "Dashboard", "url": "https://bayer-science-for-a-better-life.github.io/topefind-public/topefind/dashboard/dashboard.html" },
       { "label": "Poster", "url": "https://github.com/bayer-science-for-a-better-life/topefind-public/blob/main/resources/images/Topefind@RosettaCon.pdf" }
     ],
-    "summary": "Examines failure modes and benchmark pitfalls in deep learning antibody-antigen paratope prediction using interpretable baselines, ESM2 protein embeddings, AlphaFold Multimer contacts, and an interactive Panel evaluation dashboard.",
-    "bibtex": "@misc{tudosie2023interpretable,\n  title={Interpretable Models Explain Current Paratope Prediction Limitations},\n  author={Tudosie, Serban Cristian and Reis, Pedro B. P. S. and Bitton, Adrien and Giese, Sven H. and Villalba, Santiago D.},\n  howpublished={Poster presented at European RosettaCon 2023},\n  year={2023},\n  url={https://github.com/bayer-science-for-a-better-life/topefind-public}\n}"
+    "summary": "Examines failure modes and benchmark pitfalls in deep learning antibody-antigen paratope prediction using interpretable baselines, ESM2 protein embeddings, AlphaFold Multimer contacts, and an interactive Panel evaluation dashboard."
   }
 ]
