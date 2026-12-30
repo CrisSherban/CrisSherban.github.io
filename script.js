@@ -49,7 +49,51 @@
     }
   }
 
-  // Expandable details (per-item + section-level toggle, shared by Publications & Experience)
+  // Click-to-copy email without unexpectedly launching a mail client
+  document.querySelectorAll('[data-copy-email]').forEach(function (link) {
+    let resetTimer = null;
+    const defaultLabel = link.textContent || 'Email';
+
+    link.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const email = link.getAttribute('data-copy-email');
+      if (!email) return;
+      e.preventDefault();
+
+      const flashCopied = function () {
+        link.textContent = 'Copied';
+        link.classList.add('is-copied');
+        if (resetTimer) window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(function () {
+          link.textContent = defaultLabel;
+          link.classList.remove('is-copied');
+        }, 1800);
+      };
+
+      const fallbackMailto = function () {
+        window.location.href = 'mailto:' + email;
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(flashCopied, fallbackMailto);
+      } else {
+        const tmp = document.createElement('textarea');
+        tmp.value = email;
+        tmp.setAttribute('readonly', '');
+        tmp.style.position = 'fixed';
+        tmp.style.opacity = '0';
+        document.body.appendChild(tmp);
+        tmp.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(tmp);
+        if (ok) flashCopied();
+        else fallbackMailto();
+      }
+    });
+  });
+
+  // Expandable details (per-item + section-level toggle, shared by Publications, Experience & Visits)
   function setDetailState(button, open) {
     const targetId = button.getAttribute('data-details-toggle');
     const panel = targetId ? document.getElementById(targetId) : null;

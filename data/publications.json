@@ -3,8 +3,8 @@
     "id": "tudosie2025learning",
     "scholar_id": "nbf3W1UAAAAJ:738O_yMBCRsC",
     "title": "Learning Binary Sampling Patterns for Single-Pixel Imaging using Bilevel Optimisation",
-    "year": 2025,
-    "date": "2025-12",
+    "year": 2026,
+    "date": "2026-12",
     "citations": 3,
     "authors": [
       { "name": "Serban Cristian Tudosie", "self": true },
@@ -13,10 +13,11 @@
       { "name": "Željko Kereta" },
       { "name": "Simon Arridge" }
     ],
-    "venue_html": "<em>NeurIPS 2025</em>, Learning to Sense Workshop",
+    "venue_html": "<em>IEEE Transactions on Computational Imaging</em><br><em>NeurIPS 2025</em>, Learning to Sense Workshop",
     "distinction": "Oral Presentation",
-    "primary_url": "https://arxiv.org/abs/2508.19068",
+    "primary_url": "https://doi.org/10.1109/TCI.2026.3768627",
     "links": [
+      { "label": "Paper", "url": "https://doi.org/10.1109/TCI.2026.3768627" },
       { "label": "Preprint", "url": "https://arxiv.org/abs/2508.19068" },
       { "label": "Code", "url": "https://github.com/CrisSherban/sppo" },
       { "label": "Workshop", "url": "https://neurips.cc/virtual/2025/loc/san-diego/workshop/109563" }

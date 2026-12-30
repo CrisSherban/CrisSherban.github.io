@@ -365,6 +365,11 @@ a:hover {
   text-decoration: underline;
 }
 
+.contact-links a.is-copied {
+  color: var(--ink);
+  text-decoration: none;
+}
+
 /* ==========================================================================
    Sections
    ========================================================================== */
@@ -517,19 +522,34 @@ a:hover {
   margin-top: 0.2rem;
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: flex-end;
+  align-items: last baseline;
   justify-content: space-between;
   gap: 0.25rem 1.25rem;
 }
 
 .pub__venue {
   font-size: 0.875rem;
+  line-height: 1.5;
   color: var(--ink-secondary);
 }
 
 .pub__distinction {
-  color: var(--accent);
+  display: inline-block;
+  padding: 0.05rem 0.42rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
   font-weight: 500;
+  line-height: 1.45;
+  color: var(--accent);
+  background: rgba(143, 36, 40, 0.075);
+  border: 1px solid rgba(143, 36, 40, 0.22);
+  vertical-align: 0.04em;
+}
+
+[data-theme="dark"] .pub__distinction {
+  background: rgba(224, 122, 116, 0.11);
+  border-color: rgba(224, 122, 116, 0.28);
 }
 
 .pub__cites {
@@ -749,6 +769,18 @@ a:hover {
   line-height: 1.58;
   color: var(--ink-secondary);
   max-width: 68ch;
+}
+
+.timeline__list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.timeline__list li::marker {
+  color: var(--ink-muted);
 }
 
 .timeline--compact .timeline__meta,
