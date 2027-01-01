@@ -7,20 +7,43 @@
     "date": "2026-12",
     "citations": 3,
     "authors": [
-      { "name": "Serban Cristian Tudosie", "self": true },
-      { "name": "Federico Simoni" },
-      { "name": "Alexander Denker" },
-      { "name": "Željko Kereta" },
-      { "name": "Simon Arridge" }
+      {
+        "name": "Serban Cristian Tudosie",
+        "self": true
+      },
+      {
+        "name": "Federico Simoni"
+      },
+      {
+        "name": "Alexander Denker"
+      },
+      {
+        "name": "Željko Kereta"
+      },
+      {
+        "name": "Simon Arridge"
+      }
     ],
     "venue_html": "<em>IEEE Transactions on Computational Imaging</em><br><em>NeurIPS 2025</em>, Learning to Sense Workshop",
     "distinction": "Oral Presentation",
     "primary_url": "https://doi.org/10.1109/TCI.2026.3768627",
     "links": [
-      { "label": "Paper", "url": "https://doi.org/10.1109/TCI.2026.3768627" },
-      { "label": "Preprint", "url": "https://arxiv.org/abs/2508.19068" },
-      { "label": "Code", "url": "https://github.com/CrisSherban/sppo" },
-      { "label": "Workshop", "url": "https://neurips.cc/virtual/2025/loc/san-diego/workshop/109563" }
+      {
+        "label": "Paper",
+        "url": "https://doi.org/10.1109/TCI.2026.3768627"
+      },
+      {
+        "label": "Preprint",
+        "url": "https://arxiv.org/abs/2508.19068"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/CrisSherban/sppo"
+      },
+      {
+        "label": "Workshop",
+        "url": "https://neurips.cc/virtual/2025/loc/san-diego/workshop/109563"
+      }
     ],
     "summary": "Formulates hardware-compatible binary illumination pattern design for single-pixel cameras as a bilevel optimisation problem, pairing straight-through gradient estimation with variational regularisation (TDV) to outperform hand-crafted patterns under heavy undersampling."
   },
@@ -30,23 +53,49 @@
     "title": "Computational 3D Multispectral Fluorescence Lifetime Microscopy",
     "year": 2026,
     "date": "2026-03",
-    "citations": 2,
+    "citations": 3,
     "authors": [
-      { "name": "Federico Simoni", "equal": true },
-      { "name": "Serban Cristian Tudosie", "self": true, "equal": true },
-      { "name": "Shivaprasad Varakkoth" },
-      { "name": "Valerio Gandolfi" },
-      { "name": "Simon Arridge" },
-      { "name": "Andrea Farina" },
-      { "name": "Cosimo D'Andrea" }
+      {
+        "name": "Federico Simoni",
+        "equal": true
+      },
+      {
+        "name": "Serban Cristian Tudosie",
+        "self": true,
+        "equal": true
+      },
+      {
+        "name": "Shivaprasad Varakkoth"
+      },
+      {
+        "name": "Valerio Gandolfi"
+      },
+      {
+        "name": "Simon Arridge"
+      },
+      {
+        "name": "Andrea Farina"
+      },
+      {
+        "name": "Cosimo D'Andrea"
+      }
     ],
     "venue_html": "<em>Optics Express</em>, 34(5), 8195–8207",
     "distinction": "Editors' Pick",
     "primary_url": "https://doi.org/10.1364/OE.570525",
     "links": [
-      { "label": "Paper", "url": "https://doi.org/10.1364/OE.570525" },
-      { "label": "Code", "url": "https://github.com/FluoLab/datafusion" },
-      { "label": "Dataset", "url": "https://doi.org/10.5281/zenodo.15496000" }
+      {
+        "label": "Paper",
+        "url": "https://doi.org/10.1364/OE.570525"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/FluoLab/datafusion"
+      },
+      {
+        "label": "Dataset",
+        "url": "https://doi.org/10.5281/zenodo.15496000"
+      }
     ],
     "summary": "Combines structured illumination microscopy (SIM) and single-pixel camera (SPC) acquisition with data fusion and compressive sensing to reconstruct five-dimensional datasets (3D space, spectrum, and fluorescence lifetime), validated on fluorescent beads and biological tissue samples."
   },
@@ -58,19 +107,37 @@
     "date": "2026-07",
     "citations": 1,
     "authors": [
-      { "name": "Gabriel Szydlo Shein" },
-      { "name": "Serban Cristian Tudosie", "self": true },
-      { "name": "Stefan M. Jensen" },
-      { "name": "Ronit Brodie" },
-      { "name": "Sylvain Lecler" },
-      { "name": "Michele Diana" },
-      { "name": "Yoav Mintz" }
+      {
+        "name": "Gabriel Szydlo Shein"
+      },
+      {
+        "name": "Serban Cristian Tudosie",
+        "self": true
+      },
+      {
+        "name": "Stefan M. Jensen"
+      },
+      {
+        "name": "Ronit Brodie"
+      },
+      {
+        "name": "Sylvain Lecler"
+      },
+      {
+        "name": "Michele Diana"
+      },
+      {
+        "name": "Yoav Mintz"
+      }
     ],
     "venue_html": "<em>Minimally Invasive Therapy &amp; Allied Technologies</em>, 1–18",
     "distinction": "",
     "primary_url": "https://doi.org/10.1080/13645706.2026.2703160",
     "links": [
-      { "label": "Paper", "url": "https://doi.org/10.1080/13645706.2026.2703160" }
+      {
+        "label": "Paper",
+        "url": "https://doi.org/10.1080/13645706.2026.2703160"
+      }
     ],
     "summary": "Proposes a clinician-oriented operational framework to categorise and audit medical AI devices across visible front-end decision tools and embedded back-end reconstruction algorithms, pairing technical validation with clinical outcomes and failure-mode auditing."
   },
@@ -82,18 +149,38 @@
     "date": "2023-09",
     "citations": 1,
     "authors": [
-      { "name": "Mirko Del Moro", "equal": true },
-      { "name": "Serban Cristian Tudosie", "self": true, "equal": true },
-      { "name": "Francesco Vannoni", "equal": true },
-      { "name": "Andrea Galassi" },
-      { "name": "Federico Ruggeri" }
+      {
+        "name": "Mirko Del Moro",
+        "equal": true
+      },
+      {
+        "name": "Serban Cristian Tudosie",
+        "self": true,
+        "equal": true
+      },
+      {
+        "name": "Francesco Vannoni",
+        "equal": true
+      },
+      {
+        "name": "Andrea Galassi"
+      },
+      {
+        "name": "Federico Ruggeri"
+      }
     ],
     "venue_html": "<em>CLEF 2023</em>, Lecture Notes in Computer Science, vol. 14163, Springer",
     "distinction": "",
     "primary_url": "https://doi.org/10.1007/978-3-031-42448-9_1",
     "links": [
-      { "label": "Paper", "url": "https://doi.org/10.1007/978-3-031-42448-9_1" },
-      { "label": "Code", "url": "https://github.com/NoLogicPlease/Visionizer" }
+      {
+        "label": "Paper",
+        "url": "https://doi.org/10.1007/978-3-031-42448-9_1"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/NoLogicPlease/Visionizer"
+      }
     ],
     "summary": "Benchmarks InceptionV3-based encoder-decoder captioning models without auxiliary attribute metadata across FACAD, InFashAI, and the newly curated Fashion-Cap dataset (290k+ images and 40k captions)."
   },
@@ -105,19 +192,86 @@
     "date": "2026-12",
     "citations": 0,
     "authors": [
-      { "name": "Zihan Lin", "equal": true },
-      { "name": "Serban Cristian Tudosie", "self": true, "equal": true },
-      { "name": "Simon Arridge" },
-      { "name": "Željko Kereta" },
-      { "name": "Martin Benning" }
+      {
+        "name": "Zihan Lin",
+        "equal": true
+      },
+      {
+        "name": "Serban Cristian Tudosie",
+        "self": true,
+        "equal": true
+      },
+      {
+        "name": "Simon Arridge"
+      },
+      {
+        "name": "Željko Kereta"
+      },
+      {
+        "name": "Martin Benning"
+      }
     ],
     "venue_html": "arXiv preprint (arXiv:2612.26611)",
     "distinction": "",
     "primary_url": "https://arxiv.org/abs/2612.26611",
     "links": [
-      { "label": "Preprint", "url": "https://arxiv.org/abs/2612.26611" }
+      {
+        "label": "Preprint",
+        "url": "https://arxiv.org/abs/2612.26611"
+      }
     ],
     "summary": "Generalises Deep Null-Space Networks from Hilbert to Banach spaces by replacing the Moore-Penrose pseudoinverse with non-linear variational selection operators. Preserves unconditional data consistency while enabling zero-shot transfer across unseen forward-operator shifts without retraining."
+  },
+  {
+    "id": "tudosie2026experimental",
+    "scholar_id": "",
+    "title": "Experimental Dataset for: Multispectral Fluorescence Lifetime Microscopy via Data-Driven Physics and Reconstruction",
+    "year": 2026,
+    "date": "2026-12",
+    "citations": 0,
+    "authors": [
+      {
+        "name": "Serban Cristian Tudosie",
+        "self": true
+      },
+      {
+        "name": "Shivaprasad Varakkoth"
+      },
+      {
+        "name": "Federico Simoni"
+      },
+      {
+        "name": "Riccardo Barbano"
+      },
+      {
+        "name": "Željko Kereta"
+      },
+      {
+        "name": "Gabriel Szydlo Shein"
+      },
+      {
+        "name": "Valerio Gandolfi"
+      },
+      {
+        "name": "Andrea Farina"
+      },
+      {
+        "name": "Simon R. Arridge"
+      },
+      {
+        "name": "Cosimo D’Andrea"
+      }
+    ],
+    "venue_html": "<em>Zenodo (CERN European Organization for Nuclear Research)</em>",
+    "distinction": "",
+    "primary_url": "https://doi.org/10.5281/zenodo.25794834",
+    "links": [
+      {
+        "label": "Paper",
+        "url": "https://doi.org/10.5281/zenodo.25794834"
+      }
+    ],
+    "summary": ""
   },
   {
     "id": "varakkoth2026realtime",
@@ -127,22 +281,84 @@
     "date": "2026-05",
     "citations": 0,
     "authors": [
-      { "name": "Shivaprasad Varakkoth" },
-      { "name": "Serban Cristian Tudosie", "self": true },
-      { "name": "Gabriel S. Shein" },
-      { "name": "Federico Simoni" },
-      { "name": "Simon Arridge" },
-      { "name": "Michele Diana" },
-      { "name": "Andrea Farina" },
-      { "name": "Cosimo D'Andrea" }
+      {
+        "name": "Shivaprasad Varakkoth"
+      },
+      {
+        "name": "Serban Cristian Tudosie",
+        "self": true
+      },
+      {
+        "name": "Gabriel S. Shein"
+      },
+      {
+        "name": "Federico Simoni"
+      },
+      {
+        "name": "Simon Arridge"
+      },
+      {
+        "name": "Michele Diana"
+      },
+      {
+        "name": "Andrea Farina"
+      },
+      {
+        "name": "Cosimo D'Andrea"
+      }
     ],
     "venue_html": "<em>Unconventional Optical Imaging V</em> (SPIE), PC140830J",
     "distinction": "",
     "primary_url": "https://doi.org/10.1117/12.3100226",
     "links": [
-      { "label": "Paper", "url": "https://doi.org/10.1117/12.3100226" }
+      {
+        "label": "Paper",
+        "url": "https://doi.org/10.1117/12.3100226"
+      }
     ],
     "summary": "Combines spatial frequency domain imaging (SFDI) and a time-resolved single-pixel camera with compressive sensing, deep learning, and data fusion for real-time tissue oxygenation, spectral, and fluorescence lifetime mapping."
+  },
+  {
+    "id": "simoni2026supplementary",
+    "scholar_id": "",
+    "title": "Supplementary document for Computational 3D Multispectral Fluorescence Lifetime Microscopy - 7771108.pdf",
+    "year": 2026,
+    "date": "2026-02",
+    "citations": 0,
+    "authors": [
+      {
+        "name": "Federico Simoni"
+      },
+      {
+        "name": "Serban Cristian Tudosie",
+        "self": true
+      },
+      {
+        "name": "Shivaprasad Varakkoth"
+      },
+      {
+        "name": "Valerio Gandolfi"
+      },
+      {
+        "name": "Simon R. Arridge"
+      },
+      {
+        "name": "Andrea Farina"
+      },
+      {
+        "name": "Cosimo D’Andrea"
+      }
+    ],
+    "venue_html": "<em>Figshare</em>",
+    "distinction": "",
+    "primary_url": "https://doi.org/10.6084/m9.figshare.31165495",
+    "links": [
+      {
+        "label": "Paper",
+        "url": "https://doi.org/10.6084/m9.figshare.31165495"
+      }
+    ],
+    "summary": ""
   },
   {
     "id": "tudosie2025learned",
@@ -152,18 +368,34 @@
     "date": "2025-07",
     "citations": 0,
     "authors": [
-      { "name": "Serban Cristian Tudosie", "self": true },
-      { "name": "Valerio Gandolfi" },
-      { "name": "Shivaprasad Varakkoth" },
-      { "name": "Andrea Farina" },
-      { "name": "Cosimo D'Andrea" },
-      { "name": "Simon Arridge" }
+      {
+        "name": "Serban Cristian Tudosie",
+        "self": true
+      },
+      {
+        "name": "Valerio Gandolfi"
+      },
+      {
+        "name": "Shivaprasad Varakkoth"
+      },
+      {
+        "name": "Andrea Farina"
+      },
+      {
+        "name": "Cosimo D'Andrea"
+      },
+      {
+        "name": "Simon Arridge"
+      }
     ],
     "venue_html": "arXiv preprint (arXiv:2507.18740)",
     "distinction": "",
     "primary_url": "https://arxiv.org/abs/2507.18740",
     "links": [
-      { "label": "Preprint", "url": "https://arxiv.org/abs/2507.18740" }
+      {
+        "label": "Preprint",
+        "url": "https://arxiv.org/abs/2507.18740"
+      }
     ],
     "summary": "Uses a self-supervised autoencoder to jointly learn the spatial illumination matrix and reconstruction decoder for single-pixel fluorescence microscopy, improving reconstruction speed and multispectral imaging quality."
   },
@@ -175,20 +407,41 @@
     "date": "2025-06",
     "citations": 0,
     "authors": [
-      { "name": "Shivaprasad Varakkoth" },
-      { "name": "Valerio Gandolfi" },
-      { "name": "Federico Simoni" },
-      { "name": "Serban Cristian Tudosie", "self": true },
-      { "name": "Simon Arridge" },
-      { "name": "Andrea Farina" },
-      { "name": "Cosimo D'Andrea" }
+      {
+        "name": "Shivaprasad Varakkoth"
+      },
+      {
+        "name": "Valerio Gandolfi"
+      },
+      {
+        "name": "Federico Simoni"
+      },
+      {
+        "name": "Serban Cristian Tudosie",
+        "self": true
+      },
+      {
+        "name": "Simon Arridge"
+      },
+      {
+        "name": "Andrea Farina"
+      },
+      {
+        "name": "Cosimo D'Andrea"
+      }
     ],
     "venue_html": "<em>European Conference on Biomedical Optics (ECBO)</em>, S2A.3",
     "distinction": "",
     "primary_url": "https://doi.org/10.1364/ECBO.2025.S2A.3",
     "links": [
-      { "label": "Paper", "url": "https://doi.org/10.1364/ECBO.2025.S2A.3" },
-      { "label": "SPIE", "url": "https://doi.org/10.1117/12.3098033" }
+      {
+        "label": "Paper",
+        "url": "https://doi.org/10.1364/ECBO.2025.S2A.3"
+      },
+      {
+        "label": "SPIE",
+        "url": "https://doi.org/10.1117/12.3098033"
+      }
     ],
     "summary": "Presents a wide-field depth-resolved multispectral fluorescence lifetime microscopy framework integrating compressive sensing, single-pixel imaging, and data fusion to reduce acquisition time for multidimensional biological samples."
   },
@@ -200,20 +453,70 @@
     "date": "2023-09",
     "citations": 0,
     "authors": [
-      { "name": "Serban Cristian Tudosie", "self": true },
-      { "name": "Pedro B. P. S. Reis" },
-      { "name": "Adrien Bitton" },
-      { "name": "Sven H. Giese" },
-      { "name": "Santiago D. Villalba" }
+      {
+        "name": "Serban Cristian Tudosie",
+        "self": true
+      },
+      {
+        "name": "Pedro B. P. S. Reis"
+      },
+      {
+        "name": "Adrien Bitton"
+      },
+      {
+        "name": "Sven H. Giese"
+      },
+      {
+        "name": "Santiago D. Villalba"
+      }
     ],
     "venue_html": "Poster at <a href=\"https://europeanrosettacon.org/\" target=\"_blank\" rel=\"noopener\">European RosettaCon 2023</a>",
     "distinction": "",
     "primary_url": "https://github.com/bayer-science-for-a-better-life/topefind-public",
     "links": [
-      { "label": "Code", "url": "https://github.com/bayer-science-for-a-better-life/topefind-public" },
-      { "label": "Dashboard", "url": "https://bayer-science-for-a-better-life.github.io/topefind-public/topefind/dashboard/dashboard.html" },
-      { "label": "Poster", "url": "https://github.com/bayer-science-for-a-better-life/topefind-public/blob/main/resources/images/Topefind@RosettaCon.pdf" }
+      {
+        "label": "Code",
+        "url": "https://github.com/bayer-science-for-a-better-life/topefind-public"
+      },
+      {
+        "label": "Dashboard",
+        "url": "https://bayer-science-for-a-better-life.github.io/topefind-public/topefind/dashboard/dashboard.html"
+      },
+      {
+        "label": "Poster",
+        "url": "https://github.com/bayer-science-for-a-better-life/topefind-public/blob/main/resources/images/Topefind@RosettaCon.pdf"
+      }
     ],
     "summary": "Examines failure modes and benchmark pitfalls in deep learning antibody-antigen paratope prediction using interpretable baselines, ESM2 protein embeddings, AlphaFold Multimer contacts, and an interactive Panel evaluation dashboard."
+  },
+  {
+    "id": "tudosie2022datasets",
+    "scholar_id": "",
+    "title": "Datasets related to the paper \" Inception Models for Fashion Image Captioning: An Extensive Study on Multiple Datasets\"",
+    "year": 2022,
+    "date": "2022-10",
+    "citations": 0,
+    "authors": [
+      {
+        "name": "Serban Cristian Tudosie",
+        "self": true
+      },
+      {
+        "name": "Francesco Vannoni"
+      },
+      {
+        "name": "Mirko Del Moro"
+      }
+    ],
+    "venue_html": "<em>Zenodo (CERN European Organization for Nuclear Research)</em>",
+    "distinction": "",
+    "primary_url": "https://doi.org/10.5281/zenodo.7196077",
+    "links": [
+      {
+        "label": "Paper",
+        "url": "https://doi.org/10.5281/zenodo.7196077"
+      }
+    ],
+    "summary": ""
   }
 ]
